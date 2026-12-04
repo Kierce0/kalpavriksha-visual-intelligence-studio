@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+cache/
+data/
+*.mp4
+
+museum/kalighat painting/
