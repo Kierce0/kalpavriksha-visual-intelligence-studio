@@ -102,3 +102,7 @@ python make_report.py --youtube "$VIDEO_URL"
 ```
 
 The dataset size specified in the project concept was 2,249. This release contains 1,031 image records. The assignment permits suitable subsets and names cultural heritage collections as an Option B example. It invites students to consult the professor about self-proposed datasets.
+
+## AI usage
+
+I used ChatGPT to debug code for the Native Python, Gradio, and Streamlit apps. It helped me build the interactive tree in HTML and JavaScript and work through the Python code for the data pipeline and similarity engine.
