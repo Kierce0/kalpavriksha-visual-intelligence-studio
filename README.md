@@ -1,34 +1,53 @@
-# Kalpavriksha · Visual Intelligence Studio
+# Kalpavriksha · An explorer of Indian painting traditions
 
-DATA434 / COMP434 · Option B · Indian painting traditions  
-Prepared for Jetti Eeshwar Kaartikeya Reddy, Krea University
+**What makes two paintings look related when they come from different traditions?** Kalpavriksha lets you start with one image, follow its closest visual matches and decide what you see in them. Its canopy holds **1,031 images across eight traditions**. Each leaf opens a painting. Each branch identifies the tradition assigned to it in the source collection.
 
-Explore 1,031 artwork images as leaves on eight branches, inspect a catalogue record, and compare each image's nearest neighbours under two representations. The packaged cache works offline. Open the site/index.html inside the active cache folder for the standalone browser edition. All interactive views also work inside Streamlit.
+![The Kalpavriksha explorer with eight labelled branches and an artwork inspector](docs/tree.png)
 
-![Collection and artwork inspector](docs/tree.png)
+[Watch the three-minute showcase](docs/Kalpavriksha-Showcase.mp4) · [Read the illustrated five-page report](docs/Kalpavriksha-Report.pdf) · [Install and run](#install-and-run)
 
-## Run the three interfaces
+## Why I chose these paintings
 
-From the extracted Kalpavriksha directory on macOS or Linux, use Python 3.10+ with Tk support. Tested with Python 3.12 for the web apps. On Debian/Ubuntu the system Tk package is python3-tk. On macOS use a Python.org installation with Tk or the matching Homebrew python-tk package.
+I wanted to make local Indian art traditions easier to discover. A gallery organised by name works well if you already know what to search for. I wanted someone to be able to begin with a painting they liked, follow a visual connection and discover the name of another tradition along the way.
+
+I chose these eight because the source dataset already grouped images into these traditions, and together they made an interesting visual question possible. A photograph of a domestic floor design, a devotional cloth hanging and a painting made for a hill court can all become square thumbnails on a screen. What can a model still recognise after that transformation? What do we lose when the surface, physical scale and setting disappear? The inspector lets the viewer return to the fuller image and its source.
+
+## Why a Kalpavriksha?
+
+The Kalpavriksha is a wish-fulfilling tree in Indian art. A sandstone sculpture from Besnagar in the Indian Museum, Kolkata, gives the idea a tangible form. Its branches carry a lotus, a conch and a vessel overflowing with coins. In this explorer, the things a visitor discovers among the branches are paintings. [Indian Museum, accession 1795](https://museumsofindia.gov.in/repository/record/im_kol-1795-10377)
+
+My original question was whether the branches could show what came earlier and what influenced what. The records shaped the design. Each tradition gets a branch. Dated works occupy the inner positions, followed by undated works further out. A pink line shows a computed resemblance. A historical influence would need its own cited record. The present collection contains no verified influence links.
+
+> The roots mark the limits of our records. Some traditions and works predate the evidence shown here.
+
+## The eight branches and their histories
+
+The counts describe **this collection**. The questions in the last column are prompts for looking at individual works. They also give a visitor a way to challenge the model's choices.
+
+| Tradition | Images | Historical context | Try looking for |
+|---|---:|---|---|
+| Gond | 100 | The Gond-Pardhan painting movement in Madhya Pradesh includes the work of Jangarh Singh Shyam, a pioneer of the form, and later artists such as Japani Shyam. [Museum of Art & Photography](https://map-india.org/map-events/stories-of-an-enchanted-jungle/) | Do two animals resemble one another through their silhouettes or through the marks filling their bodies? |
+| Kalighat | 321 | In nineteenth-century Kolkata, painters known as *patuas* made works for sale near the Kali temple. Bold outlines and bright colours gave these images a distinctive presence. [Victoria and Albert Museum](https://www.vam.ac.uk/articles/kalighat-painting) | Does the model bring together figures with similar gestures, even when their subjects differ? |
+| Kangra | 88 | A school of Pahari painting developed at the hill court of Guler in the eighteenth century. Court patronage helped establish the tradition associated with Kangra. [District Kangra](https://hpkangra.nic.in/gallery/kangra-paintings/) | When comparing two scenes, cover the figures for a moment. How much resemblance comes from the setting? |
+| Kerala mural | 94 | Kerala's painters worked on architectural surfaces, including temple walls. Many prominent surviving murals date between the fifteenth and nineteenth centuries. Artists also work on canvas and paper. [Kerala Tourism](https://www.keralatourism.org/kerala-article/2015/mural-paintings-kerala/549) | Can a small crop preserve the arrangement of figures within a larger wall painting? |
+| Madhubani | 95 | Also called Mithila painting, the tradition belongs to the Mithila region of Bihar and the adjoining Terai of Nepal. The two names help locate the same branch in different catalogues. [Development Commissioner for Handicrafts, p. 94](https://www.handicrafts.nic.in/CmsUpload/12222017102212GI%20BOOK%20FINAL%202-5-17_resized.pdf#page=94) | Do repeated interior marks or borders connect a work to an image on the Gond branch? |
+| Mandana | 140 | In Rajasthan, Mandana includes ritual and festive designs made on walls and floors. White chalk against a red-ochre ground makes symmetry and repetition especially visible. [TribeX Digital Academy](https://repository.tribal.gov.in/course/mandana-painting-bhil-meena-tribe-rajasthan) | Does the colour-and-edge method pick up repeating geometry more readily than CLIP? |
+| Pichwai | 96 | Also written *pichhwai*, these devotional textiles are associated with the shrine of Shrinathji at Nathdwara in Rajasthan. The hanging forms part of the setting in which the deity is seen. [Impart Encyclopedia of Art](https://imp-art.org/articles/pichhwai/) | Is a match driven by the central figure, the surrounding arrangement, or both? |
+| Warli | 97 | Warli painting in Maharashtra includes works made with white rice paste on an earthen ground. A documented example preserves the materials in its catalogue title. [National Tribal Repository](https://repository.tribal.gov.in/repository/details/MTUw) | Do pale figures on a dark ground retrieve a Mandana design even when the depicted activity differs? |
+
+## Install and run
+
+Use **Python 3.12**. The project was tested on Apple Silicon. The following commands use a macOS or Linux shell. On a Homebrew Mac that needs Python or Tk, run `brew install python@3.12 python-tk@3.12`. Tk opens the native desktop window.
 
 ```bash
-python3 -m venv .venv
+git clone https://github.com/Kierce0/kalpavriksha-visual-intelligence-studio.git
+cd kalpavriksha-visual-intelligence-studio
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python audit.py
 ```
 
-Run each interface separately, stopping it with Ctrl+C.
-
-```bash
-python cli_native.py
-python app_gradio.py
-python -m streamlit run app_streamlit.py
-```
-
-## Rebuild the cached dataset
-
-The shared pipeline is only needed for a rebuild. The first build downloads OpenAI CLIP ViT-B/32 through Hugging Face unless a local checkpoint directory is supplied. CUDA, Apple Silicon MPS and CPU are supported.
+**Prepare the full collection once after cloning.** The first build needs internet access for the source images, museum reproductions and pretrained model. The pipeline uses an available CUDA or Apple MPS device, with CPU support. For an existing local CLIP checkpoint, append `--clip-model /path/to/checkpoint` to the pipeline command.
 
 ```bash
 git clone https://github.com/anjalig117/indian_painting_dataset.git data
@@ -38,60 +57,76 @@ python pipeline.py --images data --metadata museum/metadata.json
 python audit.py
 ```
 
-A single pinned snapshot yields reproducible IDs. Paths are sorted first by the eight traditions, then lexically within a tradition. IDs follow successful decodes. Adding or renaming files can change IDs between snapshots. Original source paths remain in metadata. The pipeline builds a new cache directory and switches CURRENT only after completion. A failed build leaves the previous version usable. Running `python pipeline.py` without image input deliberately activates a separately labelled, 96-pattern synthetic sample. Re-run the real build to switch back. For offline builds add `--clip-model /path/to/CLIP-checkpoint`.
+If you already have the assignment ZIP, its prepared `cache/` folder can be copied into this checkout in place of the build. For a smaller demonstration, `python pipeline.py` by itself builds 96 explicitly labelled synthetic patterns and still needs the CLIP checkpoint. The report uses the full collection.
 
-## Collection and attribution
+**Launch one interface at a time.** Use the local URL printed in Terminal for either web app. Press Control+C to stop the server.
 
-957 source images decoded from Anjali Goel's Indian Painting Dataset. The dataset description advertises 2,249 images. This download contains fewer. The other 74 are Cleveland Museum of Art Kalighat catalogue images from Wikimedia Commons, deduplicated by museum accession identifier; some accession records describe different sides of one object. The dataset unit is an image record. Cross-source duplicates and inherited folder label errors remain possible. The two sources were combined without augmentation or generated padding.
+| Interface | Command | What opens |
+|---|---|---|
+| Streamlit | `python -m streamlit run app_streamlit.py` | Interactive tree, assignment grid and experiments |
+| Gradio | `python app_gradio.py` | Alternative gallery with an inspector and neighbour retrieval |
+| Native Python | `python cli_native.py` | Tk desktop window with all three arrangements |
 
-The original source is credited in each record and its repository licence is retained in DATASET-LICENSE.txt. Rights to individual third-party photographs and paintings may differ from the repository licence. Consult the linked source and per-file terms before public redistribution. Museum catalogue URLs and Commons file pages appear in museum/metadata.json. The museum supplement uses gallery thumbnails; the inspector links to the source for larger reproductions.
+## A first walk through the archive
 
-- [Indian Painting Dataset release](https://github.com/anjalig117/indian_painting_dataset/tree/9c39c42e13b35b49b4d069d95e86bf316d8a2a56)
-- [Kaggle dataset description](https://www.kaggle.com/datasets/ajg117/indian-paintings-dataset)
-- [Wikimedia Commons Kalighat painting category](https://commons.wikimedia.org/wiki/Category:Kalighat_painting)
-- [OpenAI CLIP ViT-B/32 model](https://huggingface.co/openai/clip-vit-base-patch32)
+1. **Start at *Annapurna and Shiva*.** Hover over its Kalighat branch. Six nearby tiles fan out to make selection easier. Click a tile to keep its record open.
+2. **Follow the pink arcs.** The inspector lists the closest images under the selected metric. Change the neighbour count or switch from CLIP to Color/HOG. The ranking uses the entire collection, so a match can cross a branch.
+3. **Turn on “Show dated works only.”** Only 74 records remain, all from the Kalighat museum supplement. They share the source precision “19th century.” Their internal display order is a catalogue tie-break.
+4. **Open Assignment Grid.** Raster order follows stable IDs, random order follows a seeded permutation, and similarity order repeatedly visits the closest unused image. Click any painting to see its individual nearest neighbours.
+5. **Open Insights & Experiments.** Compare a painting's closest CLIP match from another tradition with a seeded random cross-tradition match. Inspect the visual pairs alongside their statistics.
 
-## What the tree encodes
+![The same catalogue in the assignment grid](docs/grid.png)
 
-A tile represents one source image. The branch records its dataset tradition. Moving outwards along a branch orders documented dates by their midpoint. The display preserves the original precision. The 74 dated records in this release all share the 19th-century interval (1801–1900), so their internal tie order is catalogue order. Undated records form a labelled outer group. The toggle reveals which branches have historical coverage. Source files without individual titles receive local study labels. Artist defaults to Unknown. Subject tags for the museum supplement come from literal names in record titles. No directed historical influences are documented in this release.
+## How the comparison works
 
-Hover or focus a leaf to open its nearby cluster. Click a thumbnail to lock the inspector. Use wheel or +/− to zoom and drag to pan. Arrow keys step through the visible collection. The grid supports text search and paging. Resemblance arcs connect the selected tile to its top-K neighbours; filtered-out targets remain available in the inspector. Increase zoom to read edge scores. Directional influence buttons require a curated target and citation.
+The pipeline decodes each image, corrects its orientation and creates a 64 × 64 canopy tile plus an aspect-preserving inspection preview. Stable IDs follow tradition and source-path order for a fixed dataset snapshot. Adding or renaming source files can change their numbers.
 
-## Representations and retrieval
-
-CLIP uses the model's RGB image preprocessor, projected 512-dimensional image features, and L2 normalization. The baseline resizes to 96×96 and joins two equally weighted unit vectors: a joint RGB histogram (4 bins/channel, 64 dimensions) and HOG (9 orientations, 12×12 pixel cells, 2×2 blocks, 1,764 dimensions). The concatenation is normalized again. The separate 64-bin histogram measures palette agreement in the experiment.
-
-For vectors u and v, cosine = (u · v)/(‖u‖₂ ‖v‖₂). The cached normalized matrix E yields S = E Eᵀ. Each representation has its own float32 embeddings, full pairwise matrix, top 20 neighbours and greedy traversal. The query is excluded from its hit list. Equal scores are resolved by source order. The raster view uses stable image order. The random control cycles 16 cached permutations generated with seed 434. Similarity layout begins at the first item and repeatedly picks the closest unused item. Individual nearest-neighbour retrieval always uses the selected work.
-
-The catalogue stores bounded 64×64 square crops in a single JPEG atlas, aspect-preserving inspection images up to 1024 px, portable JSON metadata, and the browser index. Each app reads the same build and performs zero feature extraction on launch. Browser rendering caches the tree into an offscreen canvas and schedules pan and zoom redraws with requestAnimationFrame. Achieved frame rate depends on hardware and viewport.
-
-![Grid](docs/grid.png)
-
-## Experiments and submission
-
-For each query, compare the closest cross-tradition CLIP image to one reproducibly sampled cross-tradition control. The report and discovery view show mean palette agreement, period overlap and motif agreement with their eligible pair counts. Baseline and CLIP rankings can also be compared visually. Missing metadata is excluded per measurement. These are descriptive comparisons across image records. Repeated targets and possible duplicate images preclude treating every pair as independent.
-
-![Experiments](docs/insights.png)
-
-[Five-page project report](docs/Kalpavriksha-Report.pdf) · [Three-minute captioned walkthrough](docs/Kalpavriksha-Showcase.mp4)
-
-## Submission files
-
-| Deliverable | Location |
+| Representation | What the program measures |
 |---|---|
-| Native desktop application | `cli_native.py` |
-| Gradio application | `app_gradio.py` |
-| Streamlit application and interactive tree | `app_streamlit.py` and `web/` |
-| Shared processing, retrieval and coverage audit | `pipeline.py`, `engine.py`, `audit.py` |
-| Download instructions and dataset attribution | Collection and attribution section above, `museum/metadata.json`, `DATASET-LICENSE.txt` |
-| Evidence | `docs/tree.png`, `docs/grid.png`, `docs/insights.png` |
-| Five-page report and three-minute video | `docs/Kalpavriksha-Report.pdf`, `docs/Kalpavriksha-Showcase.mp4` |
+| CLIP ViT-B/32 | A pretrained visual encoder produces a 512-dimensional vector per image. |
+| Color/HOG | A 64-bin joint RGB histogram captures colour distribution. A 1,764-component histogram of oriented gradients captures local edge directions. The two blocks receive equal weight. |
+| Palette experiment | The standalone RGB histogram measures how similar the palettes are, independently of the edge descriptor. |
 
-### Publication
+Cosine similarity is **(u · v) / (‖u‖₂ ‖v‖₂)**. Once every vector has unit length, a dot product gives the score. For each representation, the engine stores the embeddings, the complete score matrix, top neighbours and a greedy traversal. It excludes the query image from its own hit list. A score describes closeness under the selected representation. The three interfaces share these cached results.
 
-The local hand-in contains the real data cache. The Git repository excludes the bulk cache and original source download. A fresh source checkout must run the rebuild commands before launching the apps. The assignment also requires a GitHub repository accessible to the professor and a public or unlisted YouTube video. Include the YouTube URL in the README and report after uploading the video. The final report includes the four mandatory questions on page 5.
+## What the experiment found
 
-The dataset size specified in the project concept was 2,249. This release contains 1,031 image records. The assignment permits suitable subsets and names cultural heritage collections as an Option B example. It invites students to consult the professor about self-proposed datasets.
+- **The model changes what a visitor discovers.** CLIP and Color/HOG shared only **3.2%** of their cross-tradition top-five neighbours on average.
+- **A close match can have very different colours.** The Gond image `art_0057` and Madhubani image `art_0671` scored **0.911** under CLIP and **0.072** under palette cosine. The report reproduces both images.
+- **Arrangement changes the apparent strength of a cluster.** Across 1,030 adjacent positions, **1,023** pairs shared a tradition in raster order, **186** in the first seeded shuffle, and **784** in the CLIP traversal. Raster order inherits the source folders.
+- **The archive sets a limit on historical interpretation.** Mean palette cosine was **0.476** for nearest cross-tradition pairs and **0.354** for the controls. Only one tradition supplied dated or motif-tagged records, leaving zero eligible pairs for testing period or motif agreement across traditions.
+
+![Cross-tradition comparisons and metadata coverage in the experiments view](docs/insights.png)
+
+## Data, attribution and reproducibility
+
+The pinned Indian Painting Dataset release supplied **957 decodable images**. Its description advertises 2,249. The build adds **74 Kalighat catalogue records** from the Cleveland Museum of Art via Wikimedia Commons, deduplicated within the supplement by accession identifier. One record represents one image. Two records can show different sides of an object. Reproductions may also recur across sources.
+
+Each record retains its source path or URL. Where a source lacks a title, the interface assigns a local study label. Artist defaults to “Unknown.” Museum subject tags come from words in catalogue titles. Source date ranges retain their original precision. The upstream repository licence is included in [DATASET-LICENSE.txt](DATASET-LICENSE.txt). Individual artwork and photograph rights may vary. The bulk collection is acquired from its sources during setup.
+
+[Dataset snapshot](https://github.com/anjalig117/indian_painting_dataset/tree/9c39c42e13b35b49b4d069d95e86bf316d8a2a56) · [Museum records and per-image attributions](museum/metadata.json) · [Museum download manifest](museum/downloads.json) · [CLIP model](https://huggingface.co/openai/clip-vit-base-patch32)
+
+## Project guide and submission
+
+| File or folder | Purpose |
+|---|---|
+| `prepare_museum.py`, `museum/` | Acquire and attribute the dated supplement |
+| `pipeline.py`, `audit.py` | Prepare images, extract representations and measure record coverage |
+| `engine.py` | Produce rankings, arrangements and cross-tradition comparisons |
+| `cli_native.py`, `app_gradio.py`, `app_streamlit.py` | Launch the three assignment interfaces |
+| `web/` | Draw the tree, handle selection and render the grid and experiments |
+| `docs/`, `make_report.py` | Project visuals, five-page report, three-minute MP4 and report regeneration |
+
+**Course:** DATA434 / COMP434, Krea University · Visual Intelligence Studio, Option B, cultural heritage collections. **Student:** Jetti Eeshwar Kaartikeya Reddy.
+
+The report answers the four assigned questions about discovery, changes under different representations, surprises and learning. The MP4 above is the repository copy. The course also asks for a public or unlisted **YouTube URL** in the README and report. Once the video is uploaded, install `matplotlib` and run `python make_report.py --youtube "YOUR_VIDEO_URL"` from a checkout with the full collection cache.
+
+To regenerate the report locally:
+
+```bash
+python -m pip install matplotlib
+python make_report.py
+```
 
 ## AI usage
 
