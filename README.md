@@ -75,9 +75,6 @@ For each query, compare the closest cross-tradition CLIP image to one reproducib
 
 [Five-page project report](docs/Kalpavriksha-Report.pdf) · [Three-minute captioned walkthrough](docs/Kalpavriksha-Showcase.mp4)
 
-ChatGPT/Codex assisted with code, source inspection, interface design, report drafting and verification. The user originated the Kalpavriksha concept, branch chronology and representation of archival uncertainty. Verification included decoding the collection, recomputing cosine checks, checking permutations and top-K for every record, and exercising the three interfaces. The author's personal reflection and any human collaboration disclosure require author review. The downloadable materials are local deliverables; GitHub and YouTube publication are pending.
-
-
 ## Submission files
 
 | Deliverable | Location |
@@ -92,14 +89,7 @@ ChatGPT/Codex assisted with code, source inspection, interface design, report dr
 
 ### Publication
 
-The local hand-in contains the real data cache. The Git repository excludes the bulk cache and original source download. A fresh source checkout must run the rebuild commands before launching the apps. The assignment also requires a GitHub repository accessible to the professor and a public or unlisted YouTube video. After uploading the included MP4, run the commands below to insert its actual URL into the README and report. Matplotlib is only needed to regenerate the report. The final report includes the four mandatory questions on page 5.
-
-```bash
-python -m pip install matplotlib
-echo "Paste your YouTube video URL, then press Return"
-read -r VIDEO_URL
-python make_report.py --youtube "$VIDEO_URL"
-```
+The local hand-in contains the real data cache. The Git repository excludes the bulk cache and original source download. A fresh source checkout must run the rebuild commands before launching the apps. The assignment also requires a GitHub repository accessible to the professor and a public or unlisted YouTube video. Include the YouTube URL in the README and report after uploading the video. The final report includes the four mandatory questions on page 5.
 
 The dataset size specified in the project concept was 2,249. This release contains 1,031 image records. The assignment permits suitable subsets and names cultural heritage collections as an Option B example. It invites students to consult the professor about self-proposed datasets.
 
