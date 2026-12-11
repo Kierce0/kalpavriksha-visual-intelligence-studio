@@ -106,27 +106,6 @@ Each record retains its source path or URL. Where a source lacks a title, the in
 
 [Dataset snapshot](https://github.com/anjalig117/indian_painting_dataset/tree/9c39c42e13b35b49b4d069d95e86bf316d8a2a56) · [Museum records and per-image attributions](museum/metadata.json) · [Museum download manifest](museum/downloads.json) · [CLIP model](https://huggingface.co/openai/clip-vit-base-patch32)
 
-## Project guide and submission
-
-| File or folder | Purpose |
-|---|---|
-| `prepare_museum.py`, `museum/` | Acquire and attribute the dated supplement |
-| `pipeline.py`, `audit.py` | Prepare images, extract representations and measure record coverage |
-| `engine.py` | Produce rankings, arrangements and cross-tradition comparisons |
-| `cli_native.py`, `app_gradio.py`, `app_streamlit.py` | Launch the three assignment interfaces |
-| `web/` | Draw the tree, handle selection and render the grid and experiments |
-| `docs/`, `make_report.py` | Project visuals, five-page report, three-minute MP4 and report regeneration |
-
-**Course:** DATA434 / COMP434, Krea University · Visual Intelligence Studio, Option B, cultural heritage collections. **Student:** Jetti Eeshwar Kaartikeya Reddy.
-
-The report answers the four assigned questions about discovery, changes under different representations, surprises and learning. The MP4 above is the repository copy. The course also asks for a public or unlisted **YouTube URL** in the README and report. Once the video is uploaded, install `matplotlib` and run `python make_report.py --youtube "YOUR_VIDEO_URL"` from a checkout with the full collection cache.
-
-To regenerate the report locally:
-
-```bash
-python -m pip install matplotlib
-python make_report.py
-```
 
 ## AI usage
 
